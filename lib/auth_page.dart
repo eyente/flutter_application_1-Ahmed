@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'song_list_screen.dart';
 
 class AuthPage extends StatefulWidget {
   const AuthPage({super.key});
@@ -18,7 +19,7 @@ class _AuthPageState extends State<AuthPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Firebase Auth Test")),
+      appBar: AppBar(title: const Text("Authentifizierung")),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -26,9 +27,14 @@ class _AuthPageState extends State<AuthPage> {
           children: [
             TextField(
               controller: emailController,
-              decoration: const InputDecoration(labelText: "Email"),
+              keyboardType: TextInputType.emailAddress,
+              autofillHints: const [AutofillHints.email],
+              textInputAction: TextInputAction.next,
+              decoration: const InputDecoration(
+                labelText: "Email",
+                hintText: "name@example.com",
+              ),
             ),
-            const SizedBox(height: 10),
             TextField(
               controller: passwordController,
               decoration: const InputDecoration(labelText: "Passwort"),
@@ -42,7 +48,14 @@ class _AuthPageState extends State<AuthPage> {
                     email: emailController.text.trim(),
                     password: passwordController.text.trim(),
                   );
-                  setState(() => status = "Registrierung erfolgreich");
+
+                  // Weiterleitung nach erfolgreichem Registrieren
+                  Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const SongListScreen(),
+                    ),
+                  );
                 } catch (e) {
                   setState(() => status = "Fehler: $e");
                 }
@@ -56,7 +69,14 @@ class _AuthPageState extends State<AuthPage> {
                     email: emailController.text.trim(),
                     password: passwordController.text.trim(),
                   );
-                  setState(() => status = "Login erfolgreich");
+
+                  // Weiterleitung nach Login
+                  Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const SongListScreen(),
+                    ),
+                  );
                 } catch (e) {
                   setState(() => status = "Fehler: $e");
                 }
