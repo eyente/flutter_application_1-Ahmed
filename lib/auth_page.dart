@@ -44,20 +44,31 @@ class _AuthPageState extends State<AuthPage> {
             ElevatedButton(
               onPressed: () async {
                 try {
-                  await _auth.createUserWithEmailAndPassword(
+                  final cred = await _auth.createUserWithEmailAndPassword(
                     email: emailController.text.trim(),
                     password: passwordController.text.trim(),
                   );
 
-                  // Weiterleitung nach erfolgreichem Registrieren
+                  // Debug-Ausgabe
+                  print("User created: ${cred.user?.uid}");
+
+                  // Weiterleitung NUR wenn kein Fehler
                   Navigator.pushReplacement(
                     context,
                     MaterialPageRoute(
                       builder: (context) => const SongListScreen(),
                     ),
                   );
+                } on FirebaseAuthException catch (e) {
+                  setState(() {
+                    status = "Auth-Fehler: ${e.code} – ${e.message}";
+                  });
+                  print("Auth error: ${e.code} – ${e.message}");
                 } catch (e) {
-                  setState(() => status = "Fehler: $e");
+                  setState(() {
+                    status = "Unbekannter Fehler: $e";
+                  });
+                  print("Unknown error: $e");
                 }
               },
               child: const Text("Registrieren"),
