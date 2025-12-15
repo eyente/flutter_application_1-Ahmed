@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'song_list_screen.dart';
 
+
 class AuthPage extends StatefulWidget {
   const AuthPage({super.key});
 
