@@ -1,13 +1,13 @@
-import 'dart:io';   // für Input/Output (Eingaben & Ausgaben)
+import 'dart:io';   // für Input/Output 
 import 'dart:math'; // für Zufallszahlen
 
 void main() {
-  // 1. Den User nach einer Zahl fragen
+  // 1. User Fragen
   stdout.write("Denk dir eine Zahl von 1 bis 10 und gib sie ein: ");
   String? eingabe = stdin.readLineSync(); // liest die Eingabe als Text (String)
   int? userZahl = int.tryParse(eingabe ?? ""); // wandelt den Text in eine Zahl um
 
-  // 2. Prüfen, ob Eingabe gültig ist
+  // 2. Eingabe gültig?
   if (userZahl == null || userZahl < 1 || userZahl > 10) {
     print("❌ Ungültige Eingabe. Bitte eine Zahl von 1 bis 10 eingeben.");
     return; // Programm abbrechen
@@ -22,12 +22,12 @@ void main() {
 
   // 4. So lange wiederholen, bis die richtige Zahl erraten wird
   while (geraten != userZahl) {
-    geraten = random.nextInt(10) + 1; // Zufallszahl 1–10 erzeugen
-    versuche++;                       // einen Versuch mehr zählen
+    geraten = random.nextInt(10) + 1; // Zufallszahl 1–10
+    versuche++;                       // + 1
     print("Versuch $versuche: Ich tippe auf $geraten");
   }
 
-  // 5. Ausgabe, wenn Zahl erraten wurde
+
   print("🎉 Juhu! Ich habe deine Zahl $userZahl erraten.");
   print("Ich habe dafür $versuche Versuche gebraucht.");
 }
